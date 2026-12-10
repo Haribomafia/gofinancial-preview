@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Gofinancial — simple financial ecosystems for people, businesses and financial institutions."
+    />
+    <meta name="theme-color" content="#f8f8f7" />
+    <title>Gofinancial — Simple financial ecosystems</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Work+Sans:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --blue: #006aff;
+        --ink: #090909;
+        --muted: #4b4b4b;
+        --surface: #f8f8f7;
+        --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --ease-shift: cubic-bezier(0.65, 0, 0.35, 1);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-width: 320px;
+        min-height: 100%;
+        margin: 0;
+        background: var(--surface);
+      }
+
+      body {
+        overflow: hidden;
+        color: var(--ink);
+        font-family: "Ubuntu", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+
+      button,
+      a {
+        font: inherit;
+      }
+
+      button {
+        color: inherit;
+      }
+
+      .intro {
+        position: fixed;
+        z-index: 20;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: #fff;
+        cursor: pointer;
+        transition:
+          opacity 560ms var(--ease-out),
+          visibility 560ms step-end;
+      }
+
+      .intro.is-complete {
+        visibility: hidden;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .intro__logo {
+        position: relative;
+        width: min(500px, 86vw);
+        height: 118px;
+      }
+
+      .intro__mark,
+      .intro__word {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%) translateX(179px);
+        animation: intro-shift 4.7s linear both;
+      }
+
+      .intro__mark {
+        left: 46px;
+        width: 49px;
+        height: 56px;
+        object-fit: contain;
+        animation-name: intro-shift, intro-mark-fade;
+        animation-duration: 4.7s, 4.7s;
+      }
+
+      .intro__word {
+        left: 104px;
+        display: flex;
+        align-items: center;
+        height: 72px;
+        font-family: "Work Sans", Arial, sans-serif;
+        font-size: 63px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        white-space: nowrap;
+      }
+
+      .intro__character {
+        display: inline-block;
+        transform-origin: center;
+        opacity: 0;
+        transform: rotate(-70deg) scale(0.2);
+        animation:
+          character-in 560ms cubic-bezier(0, 0, 0.58, 1) forwards,
+          character-out 560ms cubic-bezier(0, 0, 0.58, 1) forwards;
+        animation-delay:
+          calc(140ms + var(--i) * 54ms),
+          calc(3130ms + var(--r) * 54ms);
+      }
+
+      @keyframes intro-shift {
+        0%,
+        2.553% {
+          transform: translateY(-50%) translateX(179px);
+        }
+        14.468%,
+        66.383% {
+          transform: translateY(-50%) translateX(0);
+        }
+        80.851%,
+        100% {
+          transform: translateY(-50%) translateX(179px);
+        }
+      }
+
+      @keyframes intro-mark-fade {
+        0%,
+        80.851% {
+          opacity: 1;
+        }
+        91.489%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @keyframes character-in {
+        to {
+          opacity: 1;
+          transform: rotate(0) scale(1);
+        }
+      }
+
+      @keyframes character-out {
+        from {
+          opacity: 1;
+          transform: rotate(0) scale(1);
+        }
+        to {
+          opacity: 0;
+          transform: rotate(70deg) scale(0.2);
+        }
+      }
+
+      .main-screen {
+        position: relative;
+        isolation: isolate;
+        width: 100%;
+        min-height: 100svh;
+        overflow: hidden;
+        opacity: 0;
+        transform: scale(1.012);
+        transition:
+          opacity 900ms var(--ease-out),
+          transform 1200ms var(--ease-out);
+      }
+
+      .main-screen.is-visible {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .texture {
+        position: absolute;
+        z-index: -3;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        user-select: none;
+      }
+
+      .header {
+        position: absolute;
+        z-index: 5;
+        top: clamp(24px, 4.167vh, 40px);
+        right: clamp(28px, 2.778vw, 40px);
+        left: clamp(28px, 2.778vw, 40px);
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: clamp(8px, 1.25vh, 12px);
+      }
+
+      .brand__wordmark {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        height: 29px;
+        font-family: "Work Sans", Arial, sans-serif;
+        font-size: clamp(20px, 1.667vw, 24px);
+        font-weight: 800;
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+      }
+
+      .brand__mark {
+        width: 25px;
+        height: 29px;
+      }
+
+      .brand__tagline {
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(14px, 1.111vw, 16px);
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+      }
+
+      .pill {
+        min-width: 110px;
+        height: 32px;
+        padding: 5px 24px 6px;
+        border: 1px solid var(--ink);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.15);
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 19px;
+        text-align: center;
+        text-decoration: none;
+        cursor: pointer;
+        backdrop-filter: blur(2px);
+        transition:
+          color 180ms ease,
+          background-color 180ms ease,
+          transform 180ms ease;
+      }
+
+      .pill:hover,
+      .pill:focus-visible {
+        background: var(--ink);
+        color: #fff;
+        transform: translateY(-2px);
+        outline: none;
+      }
+
+      .stage {
+        position: absolute;
+        z-index: 2;
+        top: 22.92vh;
+        right: clamp(28px, 2.778vw, 40px);
+        left: clamp(28px, 2.778vw, 40px);
+        display: grid;
+        grid-template-columns: minmax(250px, 400px) 1fr minmax(250px, 400px);
+        align-items: center;
+        height: 52.6vh;
+        min-height: 420px;
+      }
+
+      .product-nav {
+        position: relative;
+        z-index: 4;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        width: 100%;
+      }
+
+      .product-nav__button {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        min-height: 19px;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: var(--muted);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+        cursor: pointer;
+        transition:
+          color 180ms ease,
+          transform 260ms var(--ease-out);
+      }
+
+      .product-nav__button:hover,
+      .product-nav__button:focus-visible,
+      .product-nav__button[aria-selected="true"] {
+        color: var(--blue);
+        outline: none;
+      }
+
+      .product-nav__button:hover,
+      .product-nav__button:focus-visible {
+        transform: translateX(5px);
+      }
+
+      .product-nav__button[aria-selected="true"] {
+        font-weight: 700;
+      }
+
+      .visuals {
+        position: fixed;
+        z-index: 1;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .visual {
+        position: absolute;
+        top: calc(50% + 17px);
+        left: calc(50% - 15px);
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.88) rotate(-2deg);
+        filter: blur(10px);
+        will-change: opacity, transform, filter;
+        transition:
+          opacity 500ms ease,
+          transform 780ms var(--ease-out),
+          filter 560ms ease;
+      }
+
+      .visual.is-active {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        filter: blur(0);
+      }
+
+      .visual--sphere {
+        width: min(41vw, 590px);
+        aspect-ratio: 1;
+      }
+
+      .visual--gem {
+        width: min(41.42vw, 596px);
+        height: min(56.1vh, 538px);
+        overflow: hidden;
+      }
+
+      .visual--gem img {
+        width: 100%;
+        height: auto;
+      }
+
+      .visual--cube {
+        top: 50%;
+        left: 50%;
+        width: min(117.21vw, 1688px);
+        aspect-ratio: 1688 / 1130;
+      }
+
+      .visual img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        user-select: none;
+      }
+
+      .product-copy {
+        position: relative;
+        z-index: 4;
+        grid-column: 3;
+        width: 100%;
+        min-height: 114px;
+      }
+
+      .product-copy__panel {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 24px;
+        opacity: 0;
+        transform: translateY(18px);
+        pointer-events: none;
+        transition:
+          opacity 360ms ease,
+          transform 560ms var(--ease-out);
+      }
+
+      .product-copy__panel.is-active {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .product-copy__text {
+        max-width: 330px;
+        margin: 0;
+        color: var(--muted);
+        font-size: clamp(21px, 1.667vw, 24px);
+        font-weight: 400;
+        line-height: 1.2;
+        letter-spacing: -0.04em;
+      }
+
+      .status-note {
+        position: fixed;
+        z-index: 10;
+        right: 32px;
+        bottom: 28px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: var(--ink);
+        color: #fff;
+        font-size: 14px;
+        opacity: 0;
+        transform: translateY(12px);
+        pointer-events: none;
+        transition:
+          opacity 220ms ease,
+          transform 300ms var(--ease-out);
+      }
+
+      .status-note.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 820px), (max-height: 650px) and (orientation: portrait) {
+        body {
+          overflow: auto;
+        }
+
+        .main-screen {
+          min-height: 100svh;
+          overflow-x: hidden;
+          overflow-y: auto;
+        }
+
+        .header {
+          position: relative;
+          top: auto;
+          right: auto;
+          left: auto;
+          padding: 24px 22px 0;
+        }
+
+        .brand {
+          gap: 7px;
+        }
+
+        .brand__wordmark {
+          font-size: 20px;
+        }
+
+        .brand__tagline {
+          max-width: 180px;
+          font-size: 14px;
+        }
+
+        .pill {
+          min-width: 94px;
+          padding-inline: 18px;
+          font-size: 14px;
+        }
+
+        .stage {
+          position: relative;
+          top: auto;
+          right: auto;
+          left: auto;
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          height: auto;
+          min-height: calc(100svh - 108px);
+          padding: 24px 22px 36px;
+        }
+
+        .visuals {
+          position: relative;
+          order: 1;
+          width: 100%;
+          height: min(46vh, 420px);
+          min-height: 300px;
+        }
+
+        .visual {
+          top: 50%;
+          left: 50%;
+        }
+
+        .visual--sphere {
+          width: min(76vw, 380px);
+        }
+
+        .visual--gem {
+          width: min(78vw, 390px);
+          height: min(70vw, 350px);
+        }
+
+        .visual--cube {
+          width: min(220vw, 980px);
+        }
+
+        .product-nav {
+          order: 2;
+          flex-direction: row;
+          justify-content: space-between;
+          gap: 12px;
+          width: 100%;
+          margin-top: 4px;
+          padding: 16px 0 14px;
+          border-top: 1px solid rgba(0, 0, 0, 0.12);
+        }
+
+        .product-nav__button {
+          min-height: 44px;
+          font-size: 15px;
+        }
+
+        .product-copy {
+          order: 3;
+          grid-column: auto;
+          min-height: 132px;
+          margin-top: 6px;
+        }
+
+        .product-copy__panel {
+          gap: 20px;
+        }
+
+        .product-copy__text {
+          max-width: 520px;
+          font-size: clamp(23px, 6.4vw, 32px);
+        }
+
+        .status-note {
+          right: 18px;
+          bottom: 18px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .intro__logo {
+          width: 310px;
+          height: 88px;
+        }
+
+        .intro__mark {
+          left: 20px;
+          width: 38px;
+          height: 44px;
+        }
+
+        .intro__word {
+          left: 68px;
+          font-size: 42px;
+        }
+
+        .intro__mark,
+        .intro__word {
+          animation-name: intro-shift-mobile;
+        }
+
+        .intro__mark {
+          animation-name: intro-shift-mobile, intro-mark-fade;
+        }
+
+        @keyframes intro-shift-mobile {
+          0%,
+          2.553% {
+            transform: translateY(-50%) translateX(118px);
+          }
+          14.468%,
+          66.383% {
+            transform: translateY(-50%) translateX(0);
+          }
+          80.851%,
+          100% {
+            transform: translateY(-50%) translateX(118px);
+          }
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 1ms !important;
+          animation-delay: 0ms !important;
+          transition-duration: 1ms !important;
+        }
+
+        .intro {
+          display: none;
+        }
+
+        .main-screen {
+          opacity: 1;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section
+      class="intro"
+      id="intro"
+      aria-label="Gofinancial animated introduction. Click to skip."
+      tabindex="0"
+    >
+      <div class="intro__logo" aria-hidden="true">
+        <img class="intro__mark" src="assets/intro-mark.svg" alt="" />
+        <div class="intro__word" id="animatedWord"></div>
+      </div>
+    </section>
+
+    <main class="main-screen" id="mainScreen">
+      <img class="texture" src="assets/soft-background.png" alt="" aria-hidden="true" />
+
+      <header class="header">
+        <div class="brand" aria-label="Gofinancial — simple financial ecosystems">
+          <div class="brand__wordmark">
+            <img class="brand__mark" src="assets/brand-mark.svg" alt="" />
+            <span>gofinancial</span>
+          </div>
+          <p class="brand__tagline">simple financial ecosystems</p>
+        </div>
+        <button class="pill" type="button" data-prototype-action="Contact">Contact</button>
+      </header>
+
+      <div class="stage">
+        <nav class="product-nav" aria-label="Gofinancial products" role="tablist">
+          <button
+            class="product-nav__button"
+            id="tab-gomoney"
+            type="button"
+            role="tab"
+            aria-controls="copy-gomoney"
+            aria-selected="true"
+            data-product="gomoney"
+          >
+            gomoney
+          </button>
+          <button
+            class="product-nav__button"
+            id="tab-getpayed"
+            type="button"
+            role="tab"
+            aria-controls="copy-getpayed"
+            aria-selected="false"
+            data-product="getpayed"
+          >
+            getpayed
+          </button>
+          <button
+            class="product-nav__button"
+            id="tab-cernel"
+            type="button"
+            role="tab"
+            aria-controls="copy-cernel"
+            aria-selected="false"
+            data-product="cernel"
+          >
+            cernel
+          </button>
+        </nav>
+
+        <div class="visuals" aria-hidden="true">
+          <div class="visual visual--sphere is-active" data-visual="gomoney">
+            <img src="assets/gomoney-sphere.png" alt="" />
+          </div>
+          <div class="visual visual--gem" data-visual="getpayed">
+            <img src="assets/getpayed-gem.png" alt="" />
+          </div>
+          <div class="visual visual--cube" data-visual="cernel">
+            <img src="assets/cernel-cube.png" alt="" />
+          </div>
+        </div>
+
+        <div class="product-copy" aria-live="polite">
+          <section
+            class="product-copy__panel is-active"
+            id="copy-gomoney"
+            role="tabpanel"
+            aria-labelledby="tab-gomoney"
+            data-copy="gomoney"
+          >
+            <p class="product-copy__text">Simple, everyday banking for people and businesses.</p>
+            <a class="pill" href="https://gomoney.global/" target="_blank" rel="noreferrer">visit</a>
+          </section>
+          <section
+            class="product-copy__panel"
+            id="copy-getpayed"
+            role="tabpanel"
+            aria-labelledby="tab-getpayed"
+            data-copy="getpayed"
+            hidden
+          >
+            <p class="product-copy__text">Infrastructure that helps businesses get paid.</p>
+            <a
+              class="pill"
+              href="https://www.getpayed.co/blog?category=Product"
+              target="_blank"
+              rel="noreferrer"
+            >visit</a>
+          </section>
+          <section
+            class="product-copy__panel"
+            id="copy-cernel"
+            role="tabpanel"
+            aria-labelledby="tab-cernel"
+            data-copy="cernel"
+            hidden
+          >
+            <p class="product-copy__text">Managed infrastructure for financial institutions</p>
+            <button class="pill" type="button" data-prototype-action="cernel">visit</button>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div class="status-note" id="statusNote" role="status">Prototype interaction</div>
+
+    <script>
+      (() => {
+        const products = ["gomoney", "getpayed", "cernel"];
+        const intro = document.querySelector("#intro");
+        const mainScreen = document.querySelector("#mainScreen");
+        const animatedWord = document.querySelector("#animatedWord");
+        const statusNote = document.querySelector("#statusNote");
+        let activeProduct = "gomoney";
+        let noteTimer;
+
+        [..."Gofinancial"].forEach((character, index, word) => {
+          const span = document.createElement("span");
+          span.className = "intro__character";
+          span.textContent = character;
+          span.style.setProperty("--i", index);
+          span.style.setProperty("--r", word.length - index - 1);
+          animatedWord.append(span);
+        });
+
+        const finishIntro = () => {
+          if (intro.classList.contains("is-complete")) return;
+          mainScreen.classList.add("is-visible");
+          intro.classList.add("is-complete");
+          window.setTimeout(() => document.querySelector("#tab-gomoney").focus({ preventScroll: true }), 600);
+        };
+
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          finishIntro();
+        } else {
+          window.setTimeout(() => mainScreen.classList.add("is-visible"), 4050);
+          window.setTimeout(finishIntro, 4620);
+        }
+
+        intro.addEventListener("click", finishIntro);
+        intro.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            finishIntro();
+          }
+        });
+
+        const setProduct = (product, moveFocus = false) => {
+          if (!products.includes(product)) return;
+          activeProduct = product;
+
+          document.querySelectorAll("[data-product]").forEach((tab) => {
+            const isActive = tab.dataset.product === product;
+            tab.setAttribute("aria-selected", String(isActive));
+            tab.tabIndex = isActive ? 0 : -1;
+            if (isActive && moveFocus) tab.focus();
+          });
+
+          document.querySelectorAll("[data-visual]").forEach((visual) => {
+            visual.classList.toggle("is-active", visual.dataset.visual === product);
+          });
+
+          document.querySelectorAll("[data-copy]").forEach((panel) => {
+            const isActive = panel.dataset.copy === product;
+            panel.hidden = false;
+            window.requestAnimationFrame(() => panel.classList.toggle("is-active", isActive));
+            if (!isActive) {
+              window.setTimeout(() => {
+                if (!panel.classList.contains("is-active")) panel.hidden = true;
+              }, 580);
+            }
+          });
+        };
+
+        document.querySelectorAll("[data-product]").forEach((tab) => {
+          tab.addEventListener("pointerenter", () => setProduct(tab.dataset.product));
+          tab.addEventListener("focus", () => setProduct(tab.dataset.product));
+          tab.addEventListener("click", () => setProduct(tab.dataset.product));
+          tab.addEventListener("keydown", (event) => {
+            const current = products.indexOf(activeProduct);
+            let next = current;
+            if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (current + 1) % products.length;
+            if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = (current - 1 + products.length) % products.length;
+            if (event.key === "Home") next = 0;
+            if (event.key === "End") next = products.length - 1;
+            if (next !== current) {
+              event.preventDefault();
+              setProduct(products[next], true);
+            }
+          });
+        });
+
+        const showPrototypeNote = (label) => {
+          window.clearTimeout(noteTimer);
+          statusNote.textContent = label === "Contact" ? "Contact action — prototype" : `${label} visit — prototype`;
+          statusNote.classList.add("is-visible");
+          noteTimer = window.setTimeout(() => statusNote.classList.remove("is-visible"), 1800);
+        };
+
+        document.querySelectorAll("[data-prototype-action]").forEach((button) => {
+          button.addEventListener("click", () => showPrototypeNote(button.dataset.prototypeAction));
+        });
+      })();
+    </script>
+  </body>
+</html>
