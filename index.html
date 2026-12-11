@@ -208,6 +208,21 @@
         opacity: 1;
       }
 
+      .main-screen::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: url("assets/soft-background.png") center / cover no-repeat;
+        content: "";
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 280ms ease;
+      }
+
+      .main-screen[data-active-product="cernel"]::before {
+        opacity: 0.5;
+      }
+
       .header {
         position: absolute;
         z-index: 5;
@@ -676,7 +691,7 @@
             data-copy="cernel"
             hidden
           >
-            <p class="product-copy__text">Managed infrastructure for financial institutions</p>
+            <p class="product-copy__text">Run and scale operations for financial Institutions</p>
             <button class="pill" type="button" data-prototype-action="cernel">visit</button>
           </section>
         </div>
@@ -735,6 +750,7 @@
         const setProduct = (product, moveFocus = false) => {
           if (product === activeProduct) return;
           activeProduct = product;
+          mainScreen.dataset.activeProduct = product;
 
           tabs.forEach((tab) => {
             const isActive = tab.dataset.product === product;
