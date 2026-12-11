@@ -7,23 +7,40 @@
       name="description"
       content="Gofinancial — simple financial ecosystems for people, businesses and financial institutions."
     />
-    <meta name="theme-color" content="#f8f8f7" />
+    <meta name="theme-color" content="#ffffff" />
     <title>Gofinancial — Simple financial ecosystems</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Work+Sans:wght@700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="assets/wordmark.svg" as="image" />
     <style>
+      @font-face {
+        font-family: Ubuntu;
+        src: url("assets/Ubuntu-R.ttf") format("truetype");
+        font-weight: 400;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: Ubuntu;
+        src: url("assets/Ubuntu-M.ttf") format("truetype");
+        font-weight: 500;
+        font-display: swap;
+      }
+
+      @font-face {
+        font-family: Ubuntu;
+        src: url("assets/Ubuntu-B.ttf") format("truetype");
+        font-weight: 700;
+        font-display: swap;
+      }
+
       :root {
         color-scheme: light;
         --blue: #006aff;
-        --ink: #090909;
+        --ink: #000;
         --muted: #4b4b4b;
-        --surface: #f8f8f7;
         --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
         --ease-shift: cubic-bezier(0.65, 0, 0.35, 1);
+        --intro-duration: 4700ms;
+        --intro-slide: min(158.973px, 36.3vw);
       }
 
       * {
@@ -36,7 +53,7 @@
         min-width: 320px;
         min-height: 100%;
         margin: 0;
-        background: var(--surface);
+        background: #fff;
       }
 
       body {
@@ -62,6 +79,10 @@
         inset: 0;
         display: grid;
         place-items: center;
+        width: 100%;
+        height: 100%;
+        padding: 0;
+        border: 0;
         overflow: hidden;
         background: #fff;
         cursor: pointer;
@@ -78,72 +99,76 @@
 
       .intro__logo {
         position: relative;
-        width: min(500px, 86vw);
-        height: 118px;
+        width: min(381px, 87vw);
+        aspect-ratio: 381 / 72;
       }
 
       .intro__mark,
       .intro__word {
         position: absolute;
-        top: 50%;
-        transform: translateY(-50%) translateX(179px);
-        animation: intro-shift 4.7s linear both;
+        top: 0;
+        transform: translateX(var(--intro-slide));
+        transform-origin: center;
+        animation: intro-shift var(--intro-duration) linear both;
       }
 
       .intro__mark {
-        left: 46px;
-        width: 49px;
-        height: 56px;
-        object-fit: contain;
+        left: 0.0367%;
+        top: 0.139%;
+        width: 16.476%;
+        height: auto;
         animation-name: intro-shift, intro-mark-fade;
-        animation-duration: 4.7s, 4.7s;
+        animation-duration: var(--intro-duration), var(--intro-duration);
       }
 
       .intro__word {
-        left: 104px;
-        display: flex;
-        align-items: center;
-        height: 72px;
-        font-family: "Work Sans", Arial, sans-serif;
-        font-size: 63px;
-        font-weight: 700;
-        line-height: 1;
-        letter-spacing: -0.03em;
-        white-space: nowrap;
+        left: 19.488%;
+        width: 75.59%;
+        height: auto;
+        overflow: visible;
       }
 
       .intro__character {
-        display: inline-block;
+        transform-box: fill-box;
         transform-origin: center;
         opacity: 0;
         transform: rotate(-70deg) scale(0.2);
         animation:
-          character-in 560ms cubic-bezier(0, 0, 0.58, 1) forwards,
-          character-out 560ms cubic-bezier(0, 0, 0.58, 1) forwards;
+          character-in 68.293ms cubic-bezier(0, 0, 0.58, 1) forwards,
+          character-out 68.293ms cubic-bezier(0, 0, 0.58, 1) forwards;
         animation-delay:
-          calc(140ms + var(--i) * 54ms),
-          calc(3130ms + var(--r) * 54ms);
+          calc(140ms + var(--i) * 49.1707ms),
+          calc(3130ms + var(--r) * 49.1707ms);
       }
 
       @keyframes intro-shift {
-        0%,
-        2.553% {
-          transform: translateY(-50%) translateX(179px);
+        0% {
+          transform: translateX(var(--intro-slide));
         }
-        14.468%,
+        2.553% {
+          transform: translateX(var(--intro-slide));
+          animation-timing-function: var(--ease-shift);
+        }
+        14.468% {
+          transform: translateX(0);
+        }
         66.383% {
-          transform: translateY(-50%) translateX(0);
+          transform: translateX(0);
+          animation-timing-function: var(--ease-shift);
         }
         80.851%,
         100% {
-          transform: translateY(-50%) translateX(179px);
+          transform: translateX(var(--intro-slide));
         }
       }
 
       @keyframes intro-mark-fade {
-        0%,
+        0% {
+          opacity: 1;
+        }
         80.851% {
           opacity: 1;
+          animation-timing-function: ease-out;
         }
         91.489%,
         100% {
@@ -176,33 +201,18 @@
         min-height: 100svh;
         overflow: hidden;
         opacity: 0;
-        transform: scale(1.012);
-        transition:
-          opacity 900ms var(--ease-out),
-          transform 1200ms var(--ease-out);
+        transition: opacity 650ms var(--ease-out);
       }
 
       .main-screen.is-visible {
         opacity: 1;
-        transform: scale(1);
-      }
-
-      .texture {
-        position: absolute;
-        z-index: -3;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        user-select: none;
       }
 
       .header {
         position: absolute;
         z-index: 5;
         top: clamp(24px, 4.167vh, 40px);
-        right: clamp(28px, 2.778vw, 40px);
+        right: clamp(28px, 3.472vw, 50px);
         left: clamp(28px, 2.778vw, 40px);
         display: flex;
         align-items: flex-start;
@@ -218,18 +228,19 @@
       .brand__wordmark {
         display: flex;
         align-items: center;
-        gap: 5px;
+        gap: 4.56px;
         height: 29px;
-        font-family: "Work Sans", Arial, sans-serif;
-        font-size: clamp(20px, 1.667vw, 24px);
-        font-weight: 800;
-        line-height: 1.2;
-        letter-spacing: -0.02em;
       }
 
       .brand__mark {
-        width: 25px;
-        height: 29px;
+        width: 25.284px;
+        height: auto;
+      }
+
+      .brand__name {
+        display: block;
+        width: 116px;
+        height: auto;
       }
 
       .brand__tagline {
@@ -246,14 +257,13 @@
         padding: 5px 24px 6px;
         border: 1px solid var(--ink);
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.15);
+        background: #fff;
         color: var(--muted);
         font-size: 16px;
         line-height: 19px;
         text-align: center;
         text-decoration: none;
         cursor: pointer;
-        backdrop-filter: blur(2px);
         transition:
           color 180ms ease,
           background-color 180ms ease,
@@ -271,14 +281,13 @@
       .stage {
         position: absolute;
         z-index: 2;
-        top: 22.92vh;
+        top: 22.9167svh;
         right: clamp(28px, 2.778vw, 40px);
         left: clamp(28px, 2.778vw, 40px);
         display: grid;
-        grid-template-columns: minmax(250px, 400px) 1fr minmax(250px, 400px);
+        grid-template-columns: 1fr 1fr min(27.778vw, 400px);
         align-items: center;
-        height: 52.6vh;
-        min-height: 420px;
+        height: 52.6042svh;
       }
 
       .product-nav {
@@ -305,25 +314,18 @@
         line-height: 1.2;
         letter-spacing: -0.04em;
         cursor: pointer;
-        transition:
-          color 180ms ease,
-          transform 260ms var(--ease-out);
+        transition: color 180ms ease;
       }
 
-      .product-nav__button:hover,
-      .product-nav__button:focus-visible,
       .product-nav__button[aria-selected="true"] {
         color: var(--blue);
-        outline: none;
-      }
-
-      .product-nav__button:hover,
-      .product-nav__button:focus-visible {
-        transform: translateX(5px);
-      }
-
-      .product-nav__button[aria-selected="true"] {
         font-weight: 700;
+      }
+
+      .product-nav__button:focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 5px;
+        border-radius: 2px;
       }
 
       .visuals {
@@ -335,52 +337,39 @@
 
       .visual {
         position: absolute;
-        top: calc(50% + 17px);
-        left: calc(50% - 15px);
+        top: calc(50% + var(--art-y, 0px));
+        left: calc(50% + var(--art-x, 0px));
         opacity: 0;
-        transform: translate(-50%, -50%) scale(0.88) rotate(-2deg);
-        filter: blur(10px);
-        will-change: opacity, transform, filter;
+        transform: translate(-50%, -50%) scale(0.975);
         transition:
-          opacity 500ms ease,
-          transform 780ms var(--ease-out),
-          filter 560ms ease;
+          opacity 280ms ease,
+          transform 420ms var(--ease-out);
       }
 
       .visual.is-active {
         opacity: 1;
-        transform: translate(-50%, -50%) scale(1) rotate(0deg);
-        filter: blur(0);
+        transform: translate(-50%, -50%);
       }
 
-      .visual--sphere {
-        width: min(41vw, 590px);
-        aspect-ratio: 1;
+      .visual--phone {
+        width: min(15.943vw, 23.937svh, 229.578px);
       }
 
-      .visual--gem {
-        width: min(41.42vw, 596px);
-        height: min(56.1vh, 538px);
-        overflow: hidden;
+      .visual--terminal {
+        --art-x: clamp(-43px, -2.986vw, 0px);
+        --art-y: min(2.532svh, 24.309px);
+        width: min(44.861vw, 67.292svh, 646px);
       }
 
-      .visual--gem img {
-        width: 100%;
-        height: auto;
-      }
-
-      .visual--cube {
-        top: 50%;
-        left: 50%;
-        width: min(117.21vw, 1688px);
-        aspect-ratio: 1688 / 1130;
+      .visual--dashboard {
+        --art-y: max(-16.05px, -1.672svh);
+        width: min(30vw, 45svh, 432px);
       }
 
       .visual img {
         display: block;
         width: 100%;
-        height: 100%;
-        object-fit: contain;
+        height: auto;
         user-select: none;
       }
 
@@ -399,18 +388,21 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 24px;
-        opacity: 0;
-        transform: translateY(18px);
-        pointer-events: none;
-        transition:
-          opacity 360ms ease,
-          transform 560ms var(--ease-out);
+      }
+
+      .product-copy__panel[hidden] {
+        display: none;
       }
 
       .product-copy__panel.is-active {
-        opacity: 1;
-        transform: translateY(0);
-        pointer-events: auto;
+        animation: copy-in 270ms ease-out both;
+      }
+
+      @keyframes copy-in {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
       }
 
       .product-copy__text {
@@ -469,10 +461,6 @@
           gap: 7px;
         }
 
-        .brand__wordmark {
-          font-size: 20px;
-        }
-
         .brand__tagline {
           max-width: 180px;
           font-size: 14px;
@@ -501,26 +489,22 @@
           position: relative;
           order: 1;
           width: 100%;
-          height: min(46vh, 420px);
-          min-height: 300px;
+          height: clamp(245px, 46svh, 420px);
         }
 
-        .visual {
-          top: 50%;
-          left: 50%;
+        .visual--phone {
+          width: min(42vw, clamp(102px, 18svh, 176px));
         }
 
-        .visual--sphere {
-          width: min(76vw, 380px);
+        .visual--terminal {
+          --art-x: 0px;
+          --art-y: 0px;
+          width: min(112vw, 610px);
         }
 
-        .visual--gem {
-          width: min(78vw, 390px);
-          height: min(70vw, 350px);
-        }
-
-        .visual--cube {
-          width: min(220vw, 980px);
+        .visual--dashboard {
+          --art-y: 0px;
+          width: min(82vw, 400px);
         }
 
         .product-nav {
@@ -561,48 +545,6 @@
         }
       }
 
-      @media (max-width: 560px) {
-        .intro__logo {
-          width: 310px;
-          height: 88px;
-        }
-
-        .intro__mark {
-          left: 20px;
-          width: 38px;
-          height: 44px;
-        }
-
-        .intro__word {
-          left: 68px;
-          font-size: 42px;
-        }
-
-        .intro__mark,
-        .intro__word {
-          animation-name: intro-shift-mobile;
-        }
-
-        .intro__mark {
-          animation-name: intro-shift-mobile, intro-mark-fade;
-        }
-
-        @keyframes intro-shift-mobile {
-          0%,
-          2.553% {
-            transform: translateY(-50%) translateX(118px);
-          }
-          14.468%,
-          66.383% {
-            transform: translateY(-50%) translateX(0);
-          }
-          80.851%,
-          100% {
-            transform: translateY(-50%) translateX(118px);
-          }
-        }
-      }
-
       @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
@@ -619,32 +561,29 @@
 
         .main-screen {
           opacity: 1;
-          transform: none;
         }
       }
     </style>
   </head>
   <body>
-    <section
+    <button
       class="intro"
       id="intro"
+      type="button"
       aria-label="Gofinancial animated introduction. Click to skip."
-      tabindex="0"
     >
-      <div class="intro__logo" aria-hidden="true">
-        <img class="intro__mark" src="assets/intro-mark.svg" alt="" />
-        <div class="intro__word" id="animatedWord"></div>
-      </div>
-    </section>
+      <span class="intro__logo" aria-hidden="true">
+        <img class="intro__mark" src="assets/intro-mark-large.svg" alt="" />
+        <svg class="intro__word" id="animatedWord" viewBox="0 0 288 72"></svg>
+      </span>
+    </button>
 
-    <main class="main-screen" id="mainScreen">
-      <img class="texture" src="assets/soft-background.png" alt="" aria-hidden="true" />
-
+    <main class="main-screen" id="mainScreen" inert>
       <header class="header">
-        <div class="brand" aria-label="Gofinancial — simple financial ecosystems">
+        <div class="brand">
           <div class="brand__wordmark">
             <img class="brand__mark" src="assets/brand-mark.svg" alt="" />
-            <span>gofinancial</span>
+            <img class="brand__name" src="assets/wordmark.svg" alt="gofinancial" />
           </div>
           <p class="brand__tagline">simple financial ecosystems</p>
         </div>
@@ -671,6 +610,7 @@
             role="tab"
             aria-controls="copy-getpayed"
             aria-selected="false"
+            tabindex="-1"
             data-product="getpayed"
           >
             getpayed
@@ -682,6 +622,7 @@
             role="tab"
             aria-controls="copy-cernel"
             aria-selected="false"
+            tabindex="-1"
             data-product="cernel"
           >
             cernel
@@ -689,14 +630,14 @@
         </nav>
 
         <div class="visuals" aria-hidden="true">
-          <div class="visual visual--sphere is-active" data-visual="gomoney">
-            <img src="assets/gomoney-sphere.png" alt="" />
+          <div class="visual visual--phone is-active" data-visual="gomoney">
+            <img src="assets/gomoney-phone.png" width="230" height="500" alt="" />
           </div>
-          <div class="visual visual--gem" data-visual="getpayed">
-            <img src="assets/getpayed-gem.png" alt="" />
+          <div class="visual visual--terminal" data-visual="getpayed">
+            <img src="assets/getpayed-terminal.png" width="1402" height="1122" alt="" />
           </div>
-          <div class="visual visual--cube" data-visual="cernel">
-            <img src="assets/cernel-cube.png" alt="" />
+          <div class="visual visual--dashboard" data-visual="cernel">
+            <img src="assets/cernel-dashboard.png" width="432" height="371" alt="" />
           </div>
         </div>
 
@@ -742,7 +683,7 @@
       </div>
     </main>
 
-    <div class="status-note" id="statusNote" role="status">Prototype interaction</div>
+    <div class="status-note" id="statusNote" role="status"></div>
 
     <script>
       (() => {
@@ -751,73 +692,75 @@
         const mainScreen = document.querySelector("#mainScreen");
         const animatedWord = document.querySelector("#animatedWord");
         const statusNote = document.querySelector("#statusNote");
+        const tabList = document.querySelector(".product-nav");
+        const tabs = [...tabList.querySelectorAll("[data-product]")];
+        const visuals = [...document.querySelectorAll("[data-visual]")];
+        const panels = [...document.querySelectorAll("[data-copy]")];
         let activeProduct = "gomoney";
         let noteTimer;
 
-        [..."Gofinancial"].forEach((character, index, word) => {
-          const span = document.createElement("span");
-          span.className = "intro__character";
-          span.textContent = character;
-          span.style.setProperty("--i", index);
-          span.style.setProperty("--r", word.length - index - 1);
-          animatedWord.append(span);
+        // The fixed wordmark is artwork, so visitors do not need the Daxline font file.
+        [..."gofinancial"].forEach((_, index, word) => {
+          const letter = document.createElementNS("http://www.w3.org/2000/svg", "use");
+          letter.classList.add("intro__character");
+          letter.setAttribute("href", "assets/wordmark.svg#letter-" + index);
+          letter.style.setProperty("--i", index);
+          letter.style.setProperty("--r", word.length - index - 1);
+          animatedWord.append(letter);
         });
+
+        const mobileLayout = window.matchMedia("(max-width: 820px), (max-height: 650px) and (orientation: portrait)");
+        const updateOrientation = () => tabList.setAttribute("aria-orientation", mobileLayout.matches ? "horizontal" : "vertical");
+        mobileLayout.addEventListener("change", updateOrientation);
+        updateOrientation();
 
         const finishIntro = () => {
           if (intro.classList.contains("is-complete")) return;
+          const moveFocus = document.activeElement === intro;
           mainScreen.classList.add("is-visible");
+          mainScreen.inert = false;
           intro.classList.add("is-complete");
-          window.setTimeout(() => document.querySelector("#tab-gomoney").focus({ preventScroll: true }), 600);
+          if (moveFocus) tabs.find((tab) => tab.dataset.product === activeProduct).focus({ preventScroll: true });
         };
 
         if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           finishIntro();
         } else {
-          window.setTimeout(() => mainScreen.classList.add("is-visible"), 4050);
-          window.setTimeout(finishIntro, 4620);
+          window.setTimeout(() => mainScreen.classList.add("is-visible"), 4140);
+          window.setTimeout(finishIntro, 4700);
         }
 
         intro.addEventListener("click", finishIntro);
-        intro.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            finishIntro();
-          }
-        });
 
         const setProduct = (product, moveFocus = false) => {
-          if (!products.includes(product)) return;
+          if (product === activeProduct) return;
           activeProduct = product;
 
-          document.querySelectorAll("[data-product]").forEach((tab) => {
+          tabs.forEach((tab) => {
             const isActive = tab.dataset.product === product;
             tab.setAttribute("aria-selected", String(isActive));
             tab.tabIndex = isActive ? 0 : -1;
-            if (isActive && moveFocus) tab.focus();
           });
 
-          document.querySelectorAll("[data-visual]").forEach((visual) => {
+          visuals.forEach((visual) => {
             visual.classList.toggle("is-active", visual.dataset.visual === product);
           });
 
-          document.querySelectorAll("[data-copy]").forEach((panel) => {
+          panels.forEach((panel) => {
             const isActive = panel.dataset.copy === product;
-            panel.hidden = false;
-            window.requestAnimationFrame(() => panel.classList.toggle("is-active", isActive));
-            if (!isActive) {
-              window.setTimeout(() => {
-                if (!panel.classList.contains("is-active")) panel.hidden = true;
-              }, 580);
-            }
+            panel.hidden = !isActive;
+            panel.classList.toggle("is-active", isActive);
           });
+
+          if (moveFocus) tabs.find((tab) => tab.dataset.product === product).focus();
         };
 
-        document.querySelectorAll("[data-product]").forEach((tab) => {
+        tabs.forEach((tab) => {
           tab.addEventListener("pointerenter", () => setProduct(tab.dataset.product));
           tab.addEventListener("focus", () => setProduct(tab.dataset.product));
           tab.addEventListener("click", () => setProduct(tab.dataset.product));
           tab.addEventListener("keydown", (event) => {
-            const current = products.indexOf(activeProduct);
+            const current = products.indexOf(tab.dataset.product);
             let next = current;
             if (event.key === "ArrowDown" || event.key === "ArrowRight") next = (current + 1) % products.length;
             if (event.key === "ArrowUp" || event.key === "ArrowLeft") next = (current - 1 + products.length) % products.length;
