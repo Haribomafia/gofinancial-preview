@@ -237,7 +237,6 @@
 
       .panel--home p { width: 100%; }
       .panel.is-active .pill { pointer-events: auto; }
-      .mobile-copy { display: none; }
       .mobile-link { display: block; }
 
       .status-note {
@@ -314,15 +313,14 @@
 
         .product-copy {
           position: absolute;
-          top: 63.5747%;
           right: 16px;
+          bottom: 31%;
           left: 16px;
         }
 
-        .panel { align-self: start; justify-items: center; text-align: center; }
+        .panel { align-self: end; justify-items: center; text-align: center; }
         .panel p { width: min(100%, 329.83px); font-size: 20px; }
-        .panel .pill, .panel p.desktop-copy { display: none; }
-        .panel .mobile-copy { display: block; }
+        .panel .pill { display: none; }
       }
 
       @media (prefers-reduced-motion: reduce) {
@@ -368,12 +366,10 @@
 
         <div class="product-copy" aria-live="polite">
           <section class="panel panel--home is-active" data-copy="home">
-            <p class="desktop-copy">GoFinancial is building simple financial ecosystems that empower economic independence.</p>
-            <p class="mobile-copy">Managed infrastructure for financial institutions</p>
+            <p>GoFinancial is building simple financial ecosystems that empower economic independence.</p>
           </section>
           <section class="panel" id="copy-gomoney" role="tabpanel" aria-labelledby="tab-gomoney" data-copy="gomoney" inert>
-            <p class="desktop-copy">Simple, everyday banking for people and businesses.</p>
-            <p class="mobile-copy">Managed infrastructure for financial institutions</p>
+            <p>Simple, everyday banking for people and businesses.</p>
             <a class="pill" aria-label="Visit gomoney" href="https://gomoney.global/" target="_blank" rel="noreferrer">visit</a>
           </section>
           <section class="panel" id="copy-getpayed" role="tabpanel" aria-labelledby="tab-getpayed" data-copy="getpayed" inert>
