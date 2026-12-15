@@ -188,7 +188,7 @@
       }
 
       .visual img { display: block; width: 100%; height: auto; user-select: none; }
-      .visual--home { --art-width: 117.15px; --art-y: -1.5px; }
+      .visual--home { --art-width: 120px; --art-y: -1.5px; }
 
       .visual--phone {
         --art-width: min(15.943vw, 23.915svh, 229.578px);
@@ -260,7 +260,6 @@
 
       @media (max-width: 820px) {
         .site { min-height: max(620px, 100svh); }
-        .site::before { display: none; }
 
         .brand {
           top: 5.47%;
@@ -299,7 +298,7 @@
         .product-nav button::after { display: none; }
 
         .visual { top: var(--mobile-y); left: 50%; width: var(--mobile-width); }
-        .visual--home { --mobile-width: 117.15px; --mobile-y: 37.9%; }
+        .visual--home { --mobile-width: var(--art-width); --mobile-y: 35.2%; }
 
         .visual--phone {
           --mobile-width: clamp(116px, 18.714svh, 165.43px);
@@ -347,7 +346,10 @@
 
         <div class="visuals">
           <div class="visual visual--home is-active" data-visual="home">
-            <img src="assets/brand-mark.svg" alt="" width="117" height="134" />
+            <picture>
+              <source media="(prefers-reduced-motion: no-preference)" srcset="assets/gofinancial-logo-transparent.gif" />
+              <img src="assets/gofinancial-logo-still.png" alt="" width="432" height="480" />
+            </picture>
           </div>
           <div class="visual visual--phone" data-visual="gomoney" inert>
             <a class="mobile-link" aria-label="Visit gomoney" href="https://gomoney.global/" target="_blank" rel="noreferrer" inert>
